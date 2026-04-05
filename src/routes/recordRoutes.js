@@ -1,16 +1,13 @@
 const express = require("express");
 const router = express.Router();
-
 const recordController = require("../controllers/recordController");
 const auth = require("../middleware/authMiddleware");
 const { authorize } = require("../middleware/roleMiddleware");
 
-// 🔥 Create → ONLY admin
+router.get("/dashboard", auth, authorize(["admin", "analyst"]), recordController.getDashboard);
 router.post("/", auth, authorize(["admin"]), recordController.create);
-
-// 🔥 View → admin + analyst
 router.get("/", auth, authorize(["admin", "analyst"]), recordController.getAll);
-// console.log("auth:", typeof auth);
-// console.log("authorize:", typeof authorize);
-// console.log("recordController:", recordController);
+router.put("/:id", auth, authorize(["admin"]), recordController.update);
+router.delete("/:id", auth, authorize(["admin"]), recordController.remove);
+
 module.exports = router;

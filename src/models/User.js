@@ -18,7 +18,7 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    select: false   // 🔥 important
+    select: false   //important - this means that by default, when we query for users, the password field will not be included in the results. This is a security measure to prevent accidental exposure of hashed passwords. When we need to access the password (e.g., during login), we can explicitly include it in our query using .select("+password").
   },
 
   role: {

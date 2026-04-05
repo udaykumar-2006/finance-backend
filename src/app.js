@@ -8,27 +8,25 @@ connectDB();
 
 const app = express();
 
-// 🔹 Middlewares
 app.use(express.json());
 app.use(cors());
 
-// 🔹 Test Route
 app.get("/", (req, res) => {
-  res.send("API Running...");
+  res.send("Finance API Running...");
 });
 
-// 🔹 Routes
 const authRoutes = require("./routes/authRoutes");
 const recordRoutes = require("./routes/recordRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/records", recordRoutes);
+app.use("/api/users", userRoutes);
 
-// 🔹 Global Error Handler (simple)
 app.use((err, req, res, next) => {
+  console.error(err.stack);
   res.status(500).json({ message: err.message });
 });
 
-// 🔹 Server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

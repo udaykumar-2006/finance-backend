@@ -1,6 +1,6 @@
 const authService = require("../services/authService");
 
-// 🔹 Register
+// Register
 exports.register = async (req, res) => {
   try {
     const user = await authService.registerUser(req.body);
@@ -10,7 +10,7 @@ exports.register = async (req, res) => {
   }
 };
 
-// 🔹 Login
+//Login
 exports.login = async (req, res) => {
   try {
     const data = await authService.loginUser(req.body);
